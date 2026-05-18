@@ -1,0 +1,38 @@
+{
+  "build_command": "pnpm run build",
+  "capabilities": [
+    "server",
+    "db",
+    "user"
+  ],
+  "dev_command": "pnpm run dev",
+  "env_vars": {},
+  "experiments": [
+    "no_db_push"
+  ],
+  "name": "partner-portal",
+  "path": "/home/ubuntu/partner-portal",
+  "port": 3000,
+  "secrets": {
+    "BUILT_IN_FORGE_API_KEY": "nmLLfBTbpnNVQLvdi48BWM",
+    "BUILT_IN_FORGE_API_URL": "https://forge.manus.ai",
+    "JWT_SECRET": "b3tRCdGm72LsN7ocS8USFt",
+    "OAUTH_SERVER_URL": "https://api.manus.im",
+    "OWNER_NAME": "Patrick Egan",
+    "OWNER_OPEN_ID": "4rweA4AxBduWCXXxzHHExU",
+    "REPLY_TO_EMAIL": "sparkteam@sparkinteractive.com",
+    "SMTP_APP_PASSWORD": "SparkPass$$1",
+    "SMTP_FROM_NAME": "Spark Interactive",
+    "SMTP_USER": "hello@sparkinteractive.com",
+    "VITE_ANALYTICS_ENDPOINT": "https://manus-analytics.com",
+    "VITE_ANALYTICS_WEBSITE_ID": "2bef5478-cc43-407d-a72c-dab3b46fb385",
+    "VITE_APP_ID": "jzYMo4MQqdCPzcopUtkb4s",
+    "VITE_APP_LOGO": "https://files.manuscdn.com/user_upload_by_module/web_dev_logo/310519663422268305/WigJRSUiRbYikNWl.png",
+    "VITE_APP_TITLE": "Spark Interactive Partner Portal",
+    "VITE_FRONTEND_FORGE_API_KEY": "9FgjAg3vQfPqUoERCRiboo",
+    "VITE_FRONTEND_FORGE_API_URL": "https://forge.manus.ai",
+    "VITE_OAUTH_PORTAL_URL": "https://manus.im"
+  },
+  "template_id": "web-db-user",
+  "test_command": "pnpm test"
+}

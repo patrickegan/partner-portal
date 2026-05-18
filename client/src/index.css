@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Spark Interactive Brand Fonts ─────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@theme inline {
+  /* Brand Colors */
+  --color-spark-orange: oklch(0.68 0.19 42);
+  --color-spark-orange-light: oklch(0.75 0.18 42);
+  --color-spark-orange-dark: oklch(0.55 0.20 42);
+  --color-spark-blue: oklch(0.55 0.18 250);
+
+  /* Dark Theme Backgrounds */
+  --color-background: oklch(0.08 0.01 250);
+  --color-surface: oklch(0.11 0.01 250);
+  --color-surface-2: oklch(0.14 0.01 250);
+  --color-surface-3: oklch(0.17 0.015 250);
+  --color-border: oklch(0.22 0.01 250);
+  --color-border-subtle: oklch(0.18 0.01 250);
+
+  /* Text */
+  --color-foreground: oklch(0.94 0.005 250);
+  --color-muted: oklch(0.60 0.01 250);
+  --color-muted-foreground: oklch(0.65 0.01 250);
+
+  /* Semantic */
+  --color-primary: oklch(0.68 0.19 42);
+  --color-primary-foreground: oklch(0.98 0 0);
+  --color-secondary: oklch(0.14 0.01 250);
+  --color-secondary-foreground: oklch(0.94 0.005 250);
+  --color-accent: oklch(0.17 0.015 250);
+  --color-accent-foreground: oklch(0.94 0.005 250);
+  --color-destructive: oklch(0.55 0.22 25);
+  --color-destructive-foreground: oklch(0.98 0 0);
+  --color-card: oklch(0.11 0.01 250);
+  --color-card-foreground: oklch(0.94 0.005 250);
+  --color-popover: oklch(0.13 0.01 250);
+  --color-popover-foreground: oklch(0.94 0.005 250);
+  --color-input: oklch(0.17 0.015 250);
+  --color-ring: oklch(0.68 0.19 42);
+
+  /* Status Colors */
+  --color-success: oklch(0.60 0.16 145);
+  --color-warning: oklch(0.75 0.18 75);
+  --color-info: oklch(0.60 0.16 250);
+
+  /* Radius */
+  --radius: 0.5rem;
+  --radius-sm: 0.375rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Font */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: var(--color-ring);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted);
+  }
+}
+
+/* ─── Tailwind Utility Overrides ─────────────────────────────────────────── */
+@layer utilities {
+  .container {
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    max-width: 1280px;
+  }
+
+  .flex {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Spark brand gradient */
+  .spark-gradient {
+    background: linear-gradient(135deg, var(--color-spark-orange) 0%, var(--color-spark-orange-dark) 100%);
+  }
+
+  .spark-text-gradient {
+    background: linear-gradient(135deg, var(--color-spark-orange-light), var(--color-spark-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass card effect */
+  .glass-card {
+    background: oklch(0.11 0.01 250 / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+  }
+
+  /* Status badge colors */
+  .status-pending {
+    background: oklch(0.75 0.18 75 / 0.15);
+    color: oklch(0.75 0.18 75);
+    border: 1px solid oklch(0.75 0.18 75 / 0.3);
+  }
+  .status-approved {
+    background: oklch(0.60 0.16 145 / 0.15);
+    color: oklch(0.60 0.16 145);
+    border: 1px solid oklch(0.60 0.16 145 / 0.3);
+  }
+  .status-rejected {
+    background: oklch(0.55 0.22 25 / 0.15);
+    color: oklch(0.62 0.20 25);
+    border: 1px solid oklch(0.55 0.22 25 / 0.3);
+  }
+  .status-new {
+    background: oklch(0.60 0.16 250 / 0.15);
+    color: oklch(0.68 0.15 250);
+    border: 1px solid oklch(0.60 0.16 250 / 0.3);
+  }
+  .status-in_review {
+    background: oklch(0.75 0.18 75 / 0.15);
+    color: oklch(0.75 0.18 75);
+    border: 1px solid oklch(0.75 0.18 75 / 0.3);
+  }
+  .status-accepted {
+    background: oklch(0.60 0.16 145 / 0.15);
+    color: oklch(0.60 0.16 145);
+    border: 1px solid oklch(0.60 0.16 145 / 0.3);
+  }
+  .status-closed_won {
+    background: oklch(0.68 0.19 42 / 0.15);
+    color: oklch(0.68 0.19 42);
+    border: 1px solid oklch(0.68 0.19 42 / 0.3);
+  }
+  .status-closed_lost {
+    background: oklch(0.55 0.22 25 / 0.15);
+    color: oklch(0.62 0.20 25);
+    border: 1px solid oklch(0.55 0.22 25 / 0.3);
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1778792874620,
+      "tag": "0000_fair_wolfpack",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1778792988162,
+      "tag": "0001_purple_mentor",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1779132915035,
+      "tag": "0002_perfect_spectrum",
+      "breakpoints": true
+    }
+  ]
+}
